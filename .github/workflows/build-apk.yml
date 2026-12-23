@@ -49,23 +49,7 @@ jobs:
           }
           EOF
           fi
-      - name: Generate debug.keystore if missing
-        run: |
-          if [ ! -f app/debug.keystore ]; then
-            keytool -genkeypair -v -keystore app/debug.keystore \
-              -storepass android -keypass android \
-              -alias androiddebugkey \
-              -dname "CN=Android Debug,O=Android,C=US" \
-              -keyalg RSA -keysize 2048 -validity 10000
-          fi
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-configuration-cache --stacktrace
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: app-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-                - name: Generate debug.keystore in repo root if missing
+      - name: Generate debug.keystore in repo root if missing
         run: |
           if [ ! -f debug.keystore ]; then
             keytool -genkeypair -v -keystore debug.keystore \
@@ -75,3 +59,10 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 10000
           fi
           cp -f debug.keystore app/debug.keystore 2>/dev/null || true
+      - name: Build Debug APK
+        run: ./gradlew assembleDebug --no-configuration-cache --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
