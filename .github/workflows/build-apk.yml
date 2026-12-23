@@ -1,4 +1,3 @@
-
 name: Build APK
 on:
   workflow_dispatch:
@@ -15,10 +14,40 @@ jobs:
           java-version: '17'
       - name: Make gradlew executable
         run: chmod +x gradlew
-      - name: Create placeholder google-services.json if missing
+      - name: Create matching placeholder google-services.json if missing
         run: |
           if [ ! -f app/google-services.json ]; then
-            echo '{"project_info":{"project_number":"0","project_id":"placeholder"},"client":[],"configuration_version":"1"}' > app/google-services.json
+            cat << 'EOF' > app/google-services.json
+          {
+            "project_info": {
+              "project_number": "000000000000",
+              "project_id": "hellenic-learn-placeholder",
+              "storage_bucket": "hellenic-learn-placeholder.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                  "android_client_info": {
+                    "package_name": "com.aistudio.helleniclearn.kqmzpa"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [
+                  {
+                    "current_key": "AIzaSyPlaceholderKeyForDebugBuildOnly"
+                  }
+                ],
+                "services": {
+                  "appinvite_service": {
+                    "other_platform_oauth_client": []
+                  }
+                }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
           fi
       - name: Generate debug.keystore if missing
         run: |
@@ -30,7 +59,7 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 10000
           fi
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --no-configuration-cache --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
