@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.model.AssetsLoader
 import com.example.data.model.RomanceAndQuizData
 import com.example.data.model.RomancePhrase
 import com.example.ui.components.FilterPillRow
@@ -53,9 +55,6 @@ import com.example.ui.components.GreekText
 import com.example.ui.components.PillOption
 import com.example.ui.theme.HellenicTheme
 import com.example.viewmodel.LearningUiState
-import androidx.compose.ui.platform.LocalContext
-import com.example.data.model.AssetsLoader
-
 
 @Composable
 fun RomanceScreen(
@@ -73,35 +72,44 @@ fun RomanceScreen(
         RomanceAndQuizData.romanceCategories.map { PillOption(it.id, it.labelArabic, "romance_cat_${it.id}") }
     }
 
-val context = LocalContext.current
-val allPhrases = remember(context) {
-    val loadedIntimacy = try {
-        AssetsLoader.loadIntimacyPhrases(context)
-    } catch (_: Exception) {
-        emptyList()
+    val context = LocalContext.current
+    val allPhrases = remember(context) {
+        val loadedIntimacy = try {
+            AssetsLoader.loadIntimacyPhrases(context)
+        } catch (_: Exception) {
+            emptyList()
+        }
+        val existingIds = RomanceAndQuizData.romancePhrases.map { it.id }.toSet()
+        RomanceAndQuizData.romancePhrases + loadedIntimacy.filterNot { it.id in existingIds }
     }
-    val existingIds = RomanceAndQuizData.romancePhrases.map { it.id }.toSet()
-    RomanceAndQuizData.romancePhrases + loadedIntimacy.filterNot { it.id in existingIds }
-}
 
-val filteredPhrases = remember(
-    allPhrases,
-    uiState.activeRomanceCategory,
-    uiState.showRomanceFavoritesOnly,
-    uiState.favoriteRomanceIds,
-) {
-    if (uiState.showRomanceFavoritesOnly) {
-        allPhrases.filter { uiState.favoriteRomanceIds.contains(it.id) }
-    } else if (uiState.activeRomanceCategory == "all") {
-        allPhrases
-    } else {
-        allPhrases.filter { it.cat == uiState.activeRomanceCategory }
+    val filteredPhrases = remember(
+        allPhrases,
+        uiState.activeRomanceCategory,
+        uiState.showRomanceFavoritesOnly,
+        uiState.favoriteRomanceIds,
+    ) {
+        if (uiState.showRomanceFavoritesOnly) {
+            allPhrases.filter { uiState.favoriteRomanceIds.contains(it.id) }
+        } else if (uiState.activeRomanceCategory == "all") {
+            allPhrases
+        } else {
+            allPhrases.filter { it.cat == uiState.activeRomanceCategory }
+        }
     }
-}
-    
 
+    val intimacyCount = remember(allPhrases) {
+        allPhrases.count { it.cat == "intimacy" }
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
+        Text(
+            text = "intimacy: $intimacyCount | all: ${allPhrases.size} | active: ${uiState.activeRomanceCategory}",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+        )
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
