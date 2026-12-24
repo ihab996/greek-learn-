@@ -15,7 +15,7 @@ object AssetsLoader {
                 add(
                     RomancePhrase(
                         id = obj.getString("id"),
-                        category = obj.getString("category"),
+                        cat = obj.getString("category"),
                         greek = obj.getString("greek"),
                         translit = obj.getString("translit"),
                         arabic = obj.getString("arabic"),
