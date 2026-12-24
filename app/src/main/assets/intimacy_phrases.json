@@ -28,7 +28,7 @@
   { "id": "r90", "category": "intimacy", "greek": "Προφυλακτικό", "translit": "بروفولاكتيكو", "arabic": "واقٍ ذكري" },
   { "id": "r91", "category": "intimacy", "greek": "Αντισύλληψη", "translit": "أنديسيليبسي", "arabic": "منع الحمل" },
   { "id": "r92", "category": "intimacy", "greek": "Γύρνα μπρούμυτα", "translit": "غيرنا بروميتا", "arabic": "استلقي على بطنكِ" },
-  { "id": "r93", "category": "intimacy", "greek": "Έλα πάνω μου", "translit": "إيلا بانو مو", "arabic": "تعالي فوقي" } ٫
+  { "id": "r93", "category": "intimacy", "greek": "Έλα πάνω μου", "translit": "إيلا بانو مو", "arabic": "تعالي فوقي" } ,
     { "id": "r94", "category": "intimacy", "greek": "Αγκάλιασέ με πιο σφιχτά", "translit": "أنكالياسي مي بيو سفيختا", "arabic": "عانقني بقوة أكبر" },
   { "id": "r95", "category": "intimacy", "greek": "Φίλησέ με εδώ", "translit": "فيليسي مي إذو", "arabic": "قبّلني هنا" },
   { "id": "r96", "category": "intimacy", "greek": "Φίλησε τα χείλη μου", "translit": "فيليسي تا خيلي مو", "arabic": "قبّل شفتيّ" },
@@ -78,7 +78,7 @@
   { "id": "r140", "category": "intimacy", "greek": "Σήμερα είναι η νύχτα μας", "translit": "سيميرا إيني إي نيختا ماس", "arabic": "اليوم ليلتنا" },
   { "id": "r141", "category": "intimacy", "greek": "Ας κάνουμε ένα ντους μαζί", "translit": "أس كانومي إينا ندوس مازي", "arabic": "لنأخذ دشاً معاً" },
   { "id": "r142", "category": "intimacy", "greek": "Σκούπισέ με με την πετσέτα", "translit": "سكوبيسي مي مي تين بيتسيتا", "arabic": "جفّفني بالمنشفة" },
-  { "id": "r143", "category": "intimacy", "greek": "Έλα να ξανακοιμηθούμε", "translit": "إيلا نا كساناكيميثومي", "arabic": "تعال لنعود للنوم" } ٫
+  { "id": "r143", "category": "intimacy", "greek": "Έλα να ξανακοιμηθούμε", "translit": "إيلا نا كساناكيميثومي", "arabic": "تعال لنعود للنوم" } ,
     { "id": "r144", "category": "intimacy", "greek": "Θέλω να σε νιώσω μέσα μου", "translit": "ثيلو نا سي نيوسو ميسا مو", "arabic": "أريد أن أشعر بكِ داخلي" },
   { "id": "r145", "category": "intimacy", "greek": "Μπες μέσα μου", "translit": "بيس ميسا مو", "arabic": "ادخل فيّ" },
   { "id": "r146", "category": "intimacy", "greek": "Θέλω να σε διεισδύσω", "translit": "ثيلو نا سي ذييسذيسو", "arabic": "أريد أن أولج فيكِ" },
@@ -128,7 +128,7 @@
   { "id": "r190", "category": "intimacy", "greek": "Μου αρέσουν τα εσώρουχά σου", "translit": "مو أريسون تا إسوروخا سو", "arabic": "تعجبني ملابسك الداخلية" },
   { "id": "r191", "category": "intimacy", "greek": "Βγάλ' τα", "translit": "فغال تا", "arabic": "اخلعها" },
   { "id": "r192", "category": "intimacy", "greek": "Έλα κάτω από τα σκεπάσματα", "translit": "إيلا كاتو أبو تا سكيパスماتا", "arabic": "تعال تحت الأغطية" },
-  { "id": "r193", "category": "intimacy", "greek": "Μην κρυώνεις", "translit": "مين كريونيس", "arabic": "لا تشعر بالبرد" } ٫
+  { "id": "r193", "category": "intimacy", "greek": "Μην κρυώνεις", "translit": "مين كريونيس", "arabic": "لا تشعر بالبرد" } ,
     { "id": "r194", "category": "intimacy", "greek": "Θέλω να σε φιλήσω παντού", "translit": "ثيلو نا سي فيليسو باندو", "arabic": "أريد أن أقبّلكِ في كل مكان" },
   { "id": "r195", "category": "intimacy", "greek": "Φίλησε τον λαιμό μου", "translit": "فيليسي تون ليمو مو", "arabic": "قبّل رقبتي" },
   { "id": "r196", "category": "intimacy", "greek": "Φίλησε το στέρνο μου", "translit": "فيليسي تو ستيرنو مو", "arabic": "قبّل صدري" },
