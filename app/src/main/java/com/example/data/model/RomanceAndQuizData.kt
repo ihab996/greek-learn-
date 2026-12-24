@@ -9,6 +9,8 @@ object RomanceAndQuizData {
         RomanceCategory("married", "الحياة الزوجية"),
         RomanceCategory("apology", "الاعتذار والمصالحة"),
         RomanceCategory("petnames", "أسماء الدلع"),
+        RomanceCategory("intimacy", "التواصل الحميمي"),
+        
     )
 
     val romancePhrases: List<RomancePhrase> = listOf(
