@@ -53,6 +53,9 @@ import com.example.ui.components.GreekText
 import com.example.ui.components.PillOption
 import com.example.ui.theme.HellenicTheme
 import com.example.viewmodel.LearningUiState
+import androidx.compose.ui.platform.LocalContext
+import com.example.data.model.AssetsLoader
+
 
 @Composable
 fun RomanceScreen(
@@ -70,19 +73,33 @@ fun RomanceScreen(
         RomanceAndQuizData.romanceCategories.map { PillOption(it.id, it.labelArabic, "romance_cat_${it.id}") }
     }
 
-    val filteredPhrases = remember(
-        uiState.activeRomanceCategory,
-        uiState.showRomanceFavoritesOnly,
-        uiState.favoriteRomanceIds,
-    ) {
-        if (uiState.showRomanceFavoritesOnly) {
-            RomanceAndQuizData.romancePhrases.filter { uiState.favoriteRomanceIds.contains(it.id) }
-        } else if (uiState.activeRomanceCategory == "all") {
-            RomanceAndQuizData.romancePhrases
-        } else {
-            RomanceAndQuizData.romancePhrases.filter { it.cat == uiState.activeRomanceCategory }
-        }
+val context = LocalContext.current
+val allPhrases = remember(context) {
+    val loadedIntimacy = try {
+        AssetsLoader.loadIntimacyPhrases(context)
+    } catch (_: Exception) {
+        emptyList()
     }
+    val existingIds = RomanceAndQuizData.romancePhrases.map { it.id }.toSet()
+    RomanceAndQuizData.romancePhrases + loadedIntimacy.filterNot { it.id in existingIds }
+}
+
+val filteredPhrases = remember(
+    allPhrases,
+    uiState.activeRomanceCategory,
+    uiState.showRomanceFavoritesOnly,
+    uiState.favoriteRomanceIds,
+) {
+    if (uiState.showRomanceFavoritesOnly) {
+        allPhrases.filter { uiState.favoriteRomanceIds.contains(it.id) }
+    } else if (uiState.activeRomanceCategory == "all") {
+        allPhrases
+    } else {
+        allPhrases.filter { it.cat == uiState.activeRomanceCategory }
+    }
+}
+    
+
 
     Column(modifier = modifier.fillMaxSize()) {
         Row(
